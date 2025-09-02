@@ -1,0 +1,30 @@
+Pronostico/
+├─ app.py                         # App principal (Streamlit) con: MSE, pesos auto 0.5+0.5, vfijo, formateo miles
+├─ requirements.txt               # Dependencias (streamlit, pandas, numpy, matplotlib, openpyxl)
+├─ README.md                      # Instrucciones de uso
+├─ data/                          # (opcional) Archivos de entrada
+│  └─ Pronostico.xlsx             # (opcional) Tu Excel fuente
+├─ assets/                        # (opcional) Recursos estáticos
+│  ├─ logo.png                    # (opcional) Logo de la empresa
+│  └─ styles.css                  # (opcional) CSS adicional si inyectas estilos
+├─ .streamlit/                    # (opcional) Configuración de tema Streamlit
+│  └─ config.toml                 # (opcional) Colores, tipografía, layout
+└─ pages/                         # (opcional) Páginas extra de Streamlit
+   ├─ 01_Comparador_de_modelos.py # (opcional) Vista adicional
+   └─ 02_Descargas.py             # (opcional) Vista para exportaciones
+
+
+
+
+- Activar modulos en httpd.conf (rewrite, proxy, proxy_http, proxy_wstunnel)
+- Agregar después del termino de LoadModule
+
+   RewriteEngine On
+   RewriteCond %{REQUEST_URI} ^/streamlit$ [NC]
+   RewriteRule ^ /streamlit/ [R=301,L]
+
+   RewriteCond %{HTTP:Upgrade} =websocket [NC]
+   RewriteRule ^/streamlit/(.*)$ ws://127.0.0.1:8105/streamlit/$1 [P,L]
+
+   ProxyPass        /streamlit/ http://127.0.0.1:8105/streamlit/
+   ProxyPassReverse /streamlit/ http://127.0.0.1:8105/streamlit/
